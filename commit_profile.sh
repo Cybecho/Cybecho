@@ -12,7 +12,7 @@ elif git show-ref --verify --quiet "refs/remotes/origin/${TARGET_BRANCH}"; then
 fi
 git pull --rebase origin "${TARGET_BRANCH}" || true
 
-git add README.md table.html spooky/table.html imgList.txt
+git add README.md table.html
 
 if git diff --cached --quiet; then
   echo "No staged changes; skip commit."
@@ -21,5 +21,5 @@ fi
 
 git config user.name "Cybecho"
 git config user.email "42949995+Cybecho@users.noreply.github.com"
-git commit -m "chore: automated readme gallery update $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+git commit -m "chore: automated readme gallery update $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
 git push
